@@ -12,7 +12,7 @@
 using namespace std;
 
  Ref_3_planets::Ref_3_planets()
-                 :Na(6.02214076e23),R(8.314462618), index_eye(0), index_atmo(0),P(101325), na(1),nb(0), permitivity(8.85418782e-12),angleapprox(0){
+                 :Na(6.02214076e23),R(8.314462618), index_eye(0), index_atmo(0),P(101325), na(1),nb(0),angleapprox(0){
  distances.push_back(91691000);
  distances.push_back(41400000);
  distances.push_back(78340000);
@@ -28,7 +28,7 @@ void Ref_3_planets:: setindex_atmo(double& alpha, double& T)
 
 cout<< "Choose your polarizability volume and Temperature to " << endl
     << "find index of refraction of gaseous atmosphere" << endl
-    << "Enter alpha : ";
+    << "Enter Polarizabilty Volume : ";
 cin >> alpha;
 cout << "Enter Temperature: ";
 cin >> T;
@@ -53,20 +53,20 @@ alpha*=1e-30;
     double result;
     
     cout<<"----------Press 1  for THETA_A----------"<< endl
-        <<"----------Press 2  for THETA_B----------"<< endl
+        
         <<"------------Press 3 to exit-------------"<<endl;
     
-    cout <<"---We will find theta_b for you----"<<endl
-         << "Enter Angle for theta a: "<<endl;
+    cout <<"---I will find Index of Refraction Angle for you----"<<endl;
+    cout << "Enter Incidence Angle: "<<endl;
     cin >> d;
     tha = degtorad(d);
     t_b = asin(na*sin(tha)/nb);
     thb = t_b;
-    cout << "nb value: " << nb << endl
+    cout << "Index of Refraction in Atmoshpere: " << nb << endl
          <<"theta a in rads is: " << tha << endl
         << "theta b in rads is: " << thb << endl
-         << "na vales is: "<< na << endl;
-        cout<<"theta_b is: "<<radtodeg(t_b)<<endl;
+         << "Index of refraction for Space is: "<< na << endl;
+        cout<<"Angle of Refraction is: "<<radtodeg(t_b)<<endl;
         result = tha - thb;
         angleapprox = result;
           
@@ -104,10 +104,11 @@ double tb=0;
 //Ref_3_planets n_b;
 Ref_3_planets planetillusion;
 planetillusion.setindex_atmo(pol,t);
-cout << "Your index of refraction is: " << endl
-     << "Your value for polarizability volume is: " << pol << " and"<< endl
-     <<"your value for Temperature is: " << t << endl
-     << "your index of refration is "<< fixed <<setprecision(8)<<planetillusion.getindex_atmo()<< endl;
+cout << "Your value for Polarizability Volume is: " << pol << " m^3."<< endl
+     <<"Your value for Temperature is: " << t << " K."<<endl;
+cout << "Your Index of Refration is "<< fixed <<setprecision(8)<<planetillusion.getindex_atmo()<< endl;
+
+     
 planetillusion.snellslaw(ta,tb);
 planetillusion.changeindistance();
 }

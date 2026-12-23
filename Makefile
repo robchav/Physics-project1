@@ -16,7 +16,8 @@ DEPS = $(SRCS:.cpp=.d)
 
 # Default rule
 all: $(TARGET)
-
+run: $(TARGET)
+	./$(TARGET)
 # Link object files into the final .exe
 $(TARGET): $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
